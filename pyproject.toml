@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gapi-tools"
-version = "0.2.0"
+version = "0.3.0"
 description = "Utilitários para automação de tarefas no Google Drive e Google Sheets via service account."
 readme = "README.md"
 license = { text = "MIT" }

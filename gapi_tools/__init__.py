@@ -40,7 +40,7 @@ from .exceptions import (
 )
 from .sheets import export_dataframe_to_gsheet
 
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 
 __all__ = [
     '__version__',
