@@ -63,7 +63,7 @@ gapi empty-folder FOLDER_ID --yes
 gapi permissions FILE_ID
 gapi revisions FILE_ID
 gapi mtime FILE_ID
-gapi sheets export-df dados.csv minha-planilha Plan1 --cell A2
+gapi sheets export-df dados.csv minha-planilha Plan1 --cell A2   # substitui os dados antigos a partir de A2 numa única escrita (use --no-clear para só sobrescrever)
 ```
 
 `gapi --help` mostra todos os comandos; cada subcomando tem `--help` próprio.
@@ -84,6 +84,9 @@ drive.move_file('FILE_ID', 'NEW_PARENT_ID')
 drive.rename_file('FILE_ID', 'novo-nome.xlsx')
 
 # escrever DataFrame numa aba
+# (por padrão substitui, numa única escrita, todos os dados antigos de A2 em diante, preservando o
+#  cabeçalho na linha 1; se a escrita falhar, os dados antigos ficam intactos. Depois relê a aba para
+#  confirmar que não sobrou nada, com até 3 tentativas. Passe clear_existing=False para só sobrescrever)
 df = pd.DataFrame({'a': [1, 2], 'b': [3, 4]})
 sheets.export_dataframe_to_gsheet(df, 'minha-planilha', 'Plan1', cell_address='A2')
 ```

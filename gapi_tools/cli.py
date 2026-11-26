@@ -206,6 +206,11 @@ def export_df_cmd(
     sheet_name: str = typer.Argument(..., help='Nome da aba dentro do Sheet.'),
     cell: str = typer.Option('A2', '--cell'),
     value_input: str = typer.Option('RAW', '--value-input', help="'RAW' ou 'USER_ENTERED'."),
+    clear: bool = typer.Option(
+        True,
+        '--clear/--no-clear',
+        help='Apaga os dados antigos a partir de --cell antes de escrever.',
+    ),
 ) -> None:
     """Lê um CSV local e escreve no Google Sheet indicado."""
     import pandas as pd
@@ -219,6 +224,7 @@ def export_df_cmd(
             sheet_name,
             cell_address=cell,
             value_input_option=value_input,
+            clear_existing=clear,
         )
     )
 

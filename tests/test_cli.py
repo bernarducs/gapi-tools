@@ -167,3 +167,17 @@ def test_sheets_export_df_reads_csv(runner, mocker, tmp_path):
     assert args[1] == 'gname'
     assert args[2] == 'Plan1'
     assert kwargs['cell_address'] == 'A2'
+    assert kwargs['clear_existing'] is True
+
+
+def test_sheets_export_df_no_clear(runner, mocker, tmp_path):
+    csv = tmp_path / 'data.csv'
+    csv.write_text('a,b\n1,2\n')
+    fn = mocker.patch(
+        'gapi_tools.cli.sheets.export_dataframe_to_gsheet', return_value={}
+    )
+    result = runner.invoke(
+        cli.app, ['sheets', 'export-df', str(csv), 'gname', 'Plan1', '--no-clear']
+    )
+    assert result.exit_code == 0
+    assert fn.call_args.kwargs['clear_existing'] is False
